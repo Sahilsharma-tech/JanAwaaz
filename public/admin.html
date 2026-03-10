@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark-mode');</script>
+    <title>Admin Dashboard - JanAwaaz</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/forms.css">
+    <link rel="stylesheet" href="/css/issues.css">
+    <link rel="stylesheet" href="/css/notifications.css">
+</head>
+<body>
+    <div class="feed-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="feed-sidebar-left">
+            <div class="sidebar-logo">
+                <a href="/">🔊</a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/home" title="Home">
+                    <span class="nav-icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="/india" id="navIndia" title="India Feed">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.9oc-FCMJoyYZtm2HJWnsKAHaE7?w=2000&h=1333&rs=1&pid=ImgDetMain&o=7&rm=3" class="nav-icon india-flag-img" alt="India Flag">
+                    <span>India</span>
+                </a>
+                <a href="/district" id="navFeed" title="District Feed">
+                    <span class="nav-icon">📍</span>
+                    <span>District</span>
+                </a>
+                <a href="/leaderboard" id="navLeaderboard" title="Leaderboard">
+                    <span class="nav-icon">🏆</span>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="/profile" id="navProfile" title="Profile">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="/admin" id="adminLink" class="active" title="Admin">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Admin</span>
+                </a>
+                <a href="#" id="navLogout" onclick="logout(); return false;" title="Logout">
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Center Feed -->
+        <main class="feed-center">
+            <div class="feed-header">
+                <h1>⚙️ Admin Dashboard</h1>
+                <p>Manage users, issues, and platform settings</p>
+            </div>
+
+            <!-- Statistics Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">👥</div>
+                    <div class="stat-content">
+                        <h3 id="totalUsers">0</h3>
+                        <p>Total Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">📋</div>
+                    <div class="stat-content">
+                        <h3 id="totalIssues">0</h3>
+                        <p>Total Issues</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏳</div>
+                    <div class="stat-content">
+                        <h3 id="pendingIssues">0</h3>
+                        <p>Pending Issues</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">✅</div>
+                    <div class="stat-content">
+                        <h3 id="resolvedIssues">0</h3>
+                        <p>Resolved Issues</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🚫</div>
+                    <div class="stat-content">
+                        <h3 id="bannedUsers">0</h3>
+                        <p>Banned Users</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⚠️</div>
+                    <div class="stat-content">
+                        <h3 id="unverifiedAuthorities">0</h3>
+                        <p>Unverified Authorities</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="admin-tabs">
+                <button class="tab-btn active" data-tab="users">Users</button>
+                <button class="tab-btn" data-tab="issues">Issues</button>
+                <button class="tab-btn" data-tab="authorities">Authorities</button>
+                <button class="tab-btn" data-tab="moderation">Moderation</button>
+            </div>
+
+            <!-- Users Tab -->
+            <div class="tab-content active" id="usersTab">
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>User Management</h2>
+                        <div class="filters">
+                            <select id="userRoleFilter">
+                                <option value="">All Roles</option>
+                                <option value="citizen">Citizen</option>
+                                <option value="authority">Authority</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                            <select id="userBannedFilter">
+                                <option value="">All Status</option>
+                                <option value="false">Active</option>
+                                <option value="true">Banned</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>District</th>
+                                    <th>Status</th>
+                                    <th>Verified</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <tr>
+                                    <td colspan="7" class="loading">Loading users...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="usersPagination"></div>
+                </div>
+            </div>
+
+            <!-- Issues Tab -->
+            <div class="tab-content" id="issuesTab">
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>Issue Management</h2>
+                        <div class="filters">
+                            <select id="issueStatusFilter">
+                                <option value="">All Status</option>
+                                <option value="pending">Pending</option>
+                                <option value="accepted">Accepted</option>
+                                <option value="in_progress">In Progress</option>
+                                <option value="resolved">Resolved</option>
+                                <option value="denied">Denied</option>
+                            </select>
+                            <select id="issueFeaturedFilter">
+                                <option value="">All Issues</option>
+                                <option value="true">Featured Only</option>
+                                <option value="false">Non-Featured</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Category</th>
+                                    <th>Reporter</th>
+                                    <th>Status</th>
+                                    <th>Upvotes</th>
+                                    <th>Featured</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="issuesTableBody">
+                                <tr>
+                                    <td colspan="7" class="loading">Loading issues...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="issuesPagination"></div>
+                </div>
+            </div>
+
+            <!-- Authorities Tab -->
+            <div class="tab-content" id="authoritiesTab">
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>Authority Verification</h2>
+                        <div class="filters">
+                            <select id="authorityVerifiedFilter">
+                                <option value="">All Authorities</option>
+                                <option value="false">Unverified</option>
+                                <option value="true">Verified</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>District</th>
+                                    <th>State</th>
+                                    <th>Verified</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="authoritiesTableBody">
+                                <tr>
+                                    <td colspan="7" class="loading">Loading authorities...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="authoritiesPagination"></div>
+                </div>
+            </div>
+
+            <!-- Moderation Tab -->
+            <div class="tab-content" id="moderationTab">
+                <div class="admin-section">
+                    <div class="section-header">
+                        <h2>Content Moderation</h2>
+                        <p class="section-subtitle">Review and manage flagged issues</p>
+                    </div>
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Reporter</th>
+                                    <th>Flag Reason</th>
+                                    <th>District</th>
+                                    <th>Status</th>
+                                    <th>Flagged On</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="moderationTableBody">
+                                <tr>
+                                    <td colspan="7" class="loading">Loading flagged issues...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="pagination" id="moderationPagination"></div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="feed-sidebar-right">
+            <div class="sidebar-widget">
+                <h3>Quick Stats</h3>
+                <div class="sidebar-widget-item">
+                    <div class="label">Total Users</div>
+                    <div class="value" id="sidebarTotalUsers">—</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Total Issues</div>
+                    <div class="value" id="sidebarTotalIssues">—</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Pending</div>
+                    <div class="value" id="sidebarPending">—</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Resolved</div>
+                    <div class="value" id="sidebarResolved">—</div>
+                </div>
+            </div>
+            <div class="sidebar-widget">
+                <h3>Admin Tools</h3>
+                <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 8px;">
+                    <a href="/admin-authorities" style="display:block; padding: 8px 12px; background: var(--bg-light); border-radius: 8px; text-decoration: none; color: var(--text-primary); font-size: 0.875rem;">🏛️ Authority Apps</a>
+                    <a href="/analytics" style="display:block; padding: 8px 12px; background: var(--bg-light); border-radius: 8px; text-decoration: none; color: var(--text-primary); font-size: 0.875rem;">📊 Analytics</a>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <script src="/js/config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/notifications.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

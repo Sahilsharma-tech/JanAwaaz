@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark-mode');</script>
+    <title>Issue Details - JanAwaaz</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/forms.css">
+    <link rel="stylesheet" href="/css/issues.css">
+    <link rel="stylesheet" href="/css/notifications.css">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css">
+</head>
+<body>
+    <div class="feed-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="feed-sidebar-left">
+            <div class="sidebar-logo">
+                <a href="/">🔊</a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/home" title="Home">
+                    <span class="nav-icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="/india" id="navIndia" title="India Feed">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.9oc-FCMJoyYZtm2HJWnsKAHaE7?w=2000&h=1333&rs=1&pid=ImgDetMain&o=7&rm=3" class="nav-icon india-flag-img" alt="India Flag">
+                    <span>India</span>
+                </a>
+                <a href="/district" id="navFeed" title="District Feed">
+                    <span class="nav-icon">📍</span>
+                    <span>District</span>
+                </a>
+                <a href="/leaderboard" id="navLeaderboard" title="Leaderboard">
+                    <span class="nav-icon">🏆</span>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="/profile" id="navProfile" title="Profile">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="/verify" id="navVerify" style="display:none; color: #f59e0b;" title="Verify Aadhaar">
+                    <span class="nav-icon">⚠️</span>
+                    <span>Verify</span>
+                </a>
+                <a href="/admin" id="adminLink" style="display:none;" title="Admin">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Admin</span>
+                </a>
+                <a href="/login" id="navLogin" style="display:none;" title="Login">
+                    <span class="nav-icon">🔑</span>
+                    <span>Login</span>
+                </a>
+                <a href="#" id="navLogout" style="display:none;" onclick="logout(); return false;" title="Logout">
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Center Feed -->
+        <main class="feed-center">
+            <div class="loading" id="loadingIndicator" style="padding: 40px 20px; text-align: center;">Loading issue...</div>
+
+            <div id="issueContent" style="display: none;">
+                <div class="issue-header" style="padding: 16px 20px; border-bottom: 1px solid var(--border-color);">
+                    <div class="issue-category-badge" id="issueCategoryBadge"></div>
+                    <h1 id="issueTitle"></h1>
+                    <div class="issue-meta">
+                        <span id="issueAuthor"></span>
+                        <span id="issueDate"></span>
+                        <span id="issueDistrict"></span>
+                    </div>
+                </div>
+
+                        <!-- Status Badge -->
+                        <div class="status-badge" id="issueStatus"></div>
+
+                        <!-- Images -->
+                        <div id="issueImages" class="issue-images"></div>
+
+                        <!-- Description -->
+                        <div class="issue-description">
+                            <h3>Description</h3>
+                            <p id="issueDescription"></p>
+                        </div>
+
+                        <!-- Location -->
+                        <div class="issue-location">
+                            <h3>Location</h3>
+                            <p id="issueAddress"></p>
+                            <div id="issueMap" class="issue-map"></div>
+                        </div>
+
+                        <!-- Voting -->
+                        <div class="issue-voting">
+                            <button class="btn-upvote" id="upvoteBtn">
+                                <span class="upvote-icon">👍</span>
+                                <span id="upvoteCount">0</span>
+                            </button>
+                        </div>
+
+                        <!-- Social Sharing -->
+                        <div class="social-sharing">
+                            <h4>Share this issue:</h4>
+                            <div class="share-buttons">
+                                <button class="share-btn twitter" data-platform="twitter" title="Share on Twitter/X">
+                                    <span class="share-icon">𝕏</span>
+                                    <span class="share-label">Twitter/X</span>
+                                </button>
+                                <button class="share-btn whatsapp" data-platform="whatsapp" title="Share on WhatsApp">
+                                    <span class="share-icon">📱</span>
+                                    <span class="share-label">WhatsApp</span>
+                                </button>
+                                <button class="share-btn facebook" data-platform="facebook" title="Share on Facebook">
+                                    <span class="share-icon">f</span>
+                                    <span class="share-label">Facebook</span>
+                                </button>
+                                <button class="share-btn linkedin" data-platform="linkedin" title="Share on LinkedIn">
+                                    <span class="share-icon">in</span>
+                                    <span class="share-label">LinkedIn</span>
+                                </button>
+                            </div>
+                            <div class="share-stats">
+                                <span id="totalShares">0 shares</span>
+                            </div>
+                        </div>
+
+                        <!-- Petition Status -->
+                        <div id="petitionStatus" class="petition-status" style="display: none;">
+                            <div class="petition-badge">
+                                ✊ This issue has been converted to a PETITION
+                            </div>
+                            <p class="petition-info">This issue reached 10,000+ upvotes and is now a formal petition to authorities.</p>
+                            <a href="#" id="viewPetitionBtn" class="btn btn-primary">View Petition Document</a>
+                        </div>
+
+                        <!-- RTI Generator -->
+                        <div id="rtiGenerator" class="rti-generator" style="display: none;">
+                            <h3>Right to Information (RTI)</h3>
+                            <p class="rti-info">This issue is unresolved and older than 30 days. You can generate an RTI application.</p>
+                            <button class="btn btn-secondary" id="generateRTIBtn">📄 Generate RTI Application</button>
+                        </div>
+
+                        <!-- Authority Controls -->
+                        <div id="authorityControls" class="authority-controls" style="display: none;">
+                            <h3>Authority Actions</h3>
+                            
+                            <!-- Quick Actions -->
+                            <div class="quick-actions" id="quickActions">
+                                <button class="btn btn-primary" id="acceptBtn">✓ Accept Issue</button>
+                                <button class="btn btn-danger" id="denyBtn">✗ Deny Issue</button>
+                            </div>
+                            
+                            <!-- Status Update -->
+                            <div class="form-group">
+                                <label for="statusSelect">Update Status</label>
+                                <select id="statusSelect">
+                                    <option value="pending">Pending</option>
+                                    <option value="accepted">Accepted</option>
+                                    <option value="in_progress">In Progress</option>
+                                    <option value="resolved">Resolved</option>
+                                    <option value="denied">Denied</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-primary" id="updateStatusBtn">Update Status</button>
+                        </div>
+
+                        <!-- Status Updates Timeline -->
+                        <div class="status-timeline" id="statusTimeline"></div>
+
+                        <!-- Rating Section -->
+                        <div id="ratingSection" class="rating-section" style="display: none;">
+                            <h3>Rate the Authority</h3>
+                            <p class="rating-intro">The issue has been resolved. Please rate the authority's performance:</p>
+                            
+                            <form id="ratingForm" class="rating-form">
+                                <div class="rating-group">
+                                    <label>Speed (How quickly was the issue resolved?)</label>
+                                    <div class="star-rating">
+                                        <input type="radio" name="speedScore" value="5" id="speed5" required>
+                                        <label for="speed5">★</label>
+                                        <input type="radio" name="speedScore" value="4" id="speed4">
+                                        <label for="speed4">★</label>
+                                        <input type="radio" name="speedScore" value="3" id="speed3">
+                                        <label for="speed3">★</label>
+                                        <input type="radio" name="speedScore" value="2" id="speed2">
+                                        <label for="speed2">★</label>
+                                        <input type="radio" name="speedScore" value="1" id="speed1">
+                                        <label for="speed1">★</label>
+                                    </div>
+                                </div>
+
+                                <div class="rating-group">
+                                    <label>Efficiency (How effectively was the issue handled?)</label>
+                                    <div class="star-rating">
+                                        <input type="radio" name="efficiencyScore" value="5" id="efficiency5" required>
+                                        <label for="efficiency5">★</label>
+                                        <input type="radio" name="efficiencyScore" value="4" id="efficiency4">
+                                        <label for="efficiency4">★</label>
+                                        <input type="radio" name="efficiencyScore" value="3" id="efficiency3">
+                                        <label for="efficiency3">★</label>
+                                        <input type="radio" name="efficiencyScore" value="2" id="efficiency2">
+                                        <label for="efficiency2">★</label>
+                                        <input type="radio" name="efficiencyScore" value="1" id="efficiency1">
+                                        <label for="efficiency1">★</label>
+                                    </div>
+                                </div>
+
+                                <div class="rating-group">
+                                    <label>Satisfaction (Overall satisfaction with the resolution)</label>
+                                    <div class="star-rating">
+                                        <input type="radio" name="satisfactionScore" value="5" id="satisfaction5" required>
+                                        <label for="satisfaction5">★</label>
+                                        <input type="radio" name="satisfactionScore" value="4" id="satisfaction4">
+                                        <label for="satisfaction4">★</label>
+                                        <input type="radio" name="satisfactionScore" value="3" id="satisfaction3">
+                                        <label for="satisfaction3">★</label>
+                                        <input type="radio" name="satisfactionScore" value="2" id="satisfaction2">
+                                        <label for="satisfaction2">★</label>
+                                        <input type="radio" name="satisfactionScore" value="1" id="satisfaction1">
+                                        <label for="satisfaction1">★</label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="ratingComment">Additional Comments (Optional)</label>
+                                    <textarea id="ratingComment" rows="3" placeholder="Share your experience..."></textarea>
+                                </div>
+
+                                <div id="ratingError" class="error-message"></div>
+                                <button type="submit" class="btn btn-primary">Submit Rating</button>
+                            </form>
+                        </div>
+
+                        <!-- Existing Rating Display -->
+                        <div id="existingRating" class="existing-rating" style="display: none;">
+                            <h3>Your Rating</h3>
+                            <div class="rating-display">
+                                <div class="rating-score">
+                                    <label>Speed:</label>
+                                    <span class="stars" id="displaySpeed"></span>
+                                </div>
+                                <div class="rating-score">
+                                    <label>Efficiency:</label>
+                                    <span class="stars" id="displayEfficiency"></span>
+                                </div>
+                                <div class="rating-score">
+                                    <label>Satisfaction:</label>
+                                    <span class="stars" id="displaySatisfaction"></span>
+                                </div>
+                                <div class="rating-comment" id="displayComment"></div>
+                            </div>
+                        </div>
+
+                        <!-- Comments Section -->
+                        <div class="comments-section">
+                            <h3>Comments</h3>
+                            <form id="addCommentForm" class="comment-form">
+                                <textarea id="commentInput" placeholder="Add a comment..." rows="3" required></textarea>
+                                <button type="submit" class="btn btn-primary">Post Comment</button>
+                            </form>
+                            <div id="commentsList" class="comments-list"></div>
+                        </div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar - Issue Details -->
+        <aside class="feed-sidebar-right">
+            <div class="sidebar-widget">
+                <h3>Issue Details</h3>
+                <div class="sidebar-widget-item">
+                    <div class="label">Status</div>
+                    <div class="value" id="sidebarStatus">—</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Category</div>
+                    <div class="value" id="sidebarCategory">—</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">District</div>
+                    <div class="value" id="sidebarDistrict">—</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Reported</div>
+                    <div class="value" id="sidebarDate">—</div>
+                </div>
+                <div class="sidebar-widget-item" id="assignedToItem" style="display: none;">
+                    <div class="label">Assigned To</div>
+                    <div class="value" id="assignedTo"></div>
+                </div>
+                <div class="sidebar-widget-item" id="resolvedAtItem" style="display: none;">
+                    <div class="label">Resolved</div>
+                    <div class="value" id="resolvedAt"></div>
+                </div>
+            </div>
+            <div class="sidebar-widget" id="issueActions">
+                <button class="btn btn-danger" style="width: 100%; display: none;" id="deleteIssueBtn">Delete Issue</button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Media Gallery Modal -->
+    <div id="mediaModal" class="media-modal">
+        <span class="media-modal-close" onclick="closeMediaModal()">&times;</span>
+        <div class="media-modal-nav media-modal-prev" onclick="changeMedia(-1)">&#10094;</div>
+        <div class="media-modal-nav media-modal-next" onclick="changeMedia(1)">&#10095;</div>
+        <div class="media-modal-content" id="mediaModalContent"></div>
+        <div class="media-modal-counter" id="mediaModalCounter"></div>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/notifications.js"></script>
+    <script src="/js/verification.js"></script>
+    <script src="/js/realtime.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/issue.js"></script>
+    <script src="/js/comments.js"></script>
+    <script src="/js/theme.js"></script>
+</body>
+</html>

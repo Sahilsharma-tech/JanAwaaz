@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark-mode');</script>
+    <title>District Feed - JanAwaaz</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/forms.css">
+    <link rel="stylesheet" href="/css/issues.css">
+    <link rel="stylesheet" href="/css/notifications.css">
+    <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.css">
+</head>
+<body>
+    <div class="feed-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="feed-sidebar-left">
+            <div class="sidebar-logo">
+                <a href="/">🔊</a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/home" title="Home">
+                    <span class="nav-icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="/india" id="navIndia" title="India Feed">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.9oc-FCMJoyYZtm2HJWnsKAHaE7?w=2000&h=1333&rs=1&pid=ImgDetMain&o=7&rm=3" class="nav-icon india-flag-img" alt="India Flag">
+                    <span>India</span>
+                </a>
+                <a href="/district" id="navFeed" class="active" title="District Feed">
+                    <span class="nav-icon">📍</span>
+                    <span>District</span>
+                </a>
+                <a href="/leaderboard" id="navLeaderboard" title="Leaderboard">
+                    <span class="nav-icon">🏆</span>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="/profile" id="navProfile" title="Profile">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="/verify" id="navVerify" style="display:none; color: #f59e0b;" title="Verify Aadhaar">
+                    <span class="nav-icon">⚠️</span>
+                    <span>Verify</span>
+                </a>
+                <a href="/admin" id="adminLink" style="display:none;" title="Admin">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Admin</span>
+                </a>
+                <a href="/login" id="navLogin" style="display:none;" title="Login">
+                    <span class="nav-icon">🔑</span>
+                    <span>Login</span>
+                </a>
+                <a href="#" id="navLogout" style="display:none;" onclick="logout(); return false;" title="Logout">
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            <div class="sidebar-post-btn">
+                <button class="btn btn-primary" id="createIssueBtn">+ Report Issue</button>
+            </div>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Center Feed -->
+        <main class="feed-center">
+            <div class="feed-header">
+                <h1>District Feed</h1>
+                <p id="districtLabel">Issues in your district</p>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-bar">
+                <select id="filterStatus">
+                    <option value="">All Status</option>
+                    <option value="pending">Pending</option>
+                    <option value="accepted">Accepted</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="resolved">Resolved</option>
+                </select>
+                <select id="filterCategory">
+                    <option value="">All Categories</option>
+                    <option value="roads">Roads</option>
+                    <option value="garbage">Garbage</option>
+                    <option value="electricity">Electricity</option>
+                    <option value="water">Water</option>
+                    <option value="streetlight">Streetlight</option>
+                    <option value="drainage">Drainage</option>
+                    <option value="other">Other</option>
+                </select>
+                <select id="filterVerified">
+                    <option value="">All Reporters</option>
+                    <option value="verified">✓ Verified Only</option>
+                </select>
+                <select id="sortBy">
+                    <option value="recent">Most Recent</option>
+                    <option value="severity">Most Urgent</option>
+                    <option value="upvotes">Most Upvoted</option>
+                    <option value="oldest">Oldest First</option>
+                </select>
+                <button class="btn btn-secondary" id="toggleMapBtn">🗺️ Map</button>
+            </div>
+
+            <!-- Map View -->
+            <div id="mapView" class="map-container" style="display: none;">
+                <div class="map-controls">
+                    <button class="btn btn-secondary" id="nearbyIssuesBtn">📍 Near Me</button>
+                    <button class="btn btn-secondary" id="toggleHeatmapBtn" data-active="false">🔥 Heatmap</button>
+                    <button class="btn btn-secondary" id="toggleClusteringBtn" data-active="true">🎯 Clustering: ON</button>
+                </div>
+                <div id="map"></div>
+            </div>
+
+            <!-- Issues Feed -->
+            <div id="issuesFeed" class="issues-feed">
+                <div class="loading">Loading issues...</div>
+            </div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="feed-sidebar-right">
+            <div class="sidebar-search">
+                <span class="sidebar-search-icon">🔍</span>
+                <input type="text" placeholder="Search issues..." id="searchInput">
+            </div>
+            <div class="sidebar-widget">
+                <h3>District Stats</h3>
+                <div class="sidebar-widget-item">
+                    <div class="label">Total Issues</div>
+                    <div class="value" id="statTotal">—</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Resolved</div>
+                    <div class="value" id="statResolved">—</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">In Progress</div>
+                    <div class="value" id="statInProgress">—</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Pending</div>
+                    <div class="value" id="statPending">—</div>
+                </div>
+            </div>
+            <div class="sidebar-widget">
+                <h3>Categories</h3>
+                <div class="categories-grid" style="margin-top: 8px;">
+                    <span class="category-tag" style="cursor:pointer;" onclick="document.getElementById('filterCategory').value='roads'; document.getElementById('filterCategory').dispatchEvent(new Event('change'))">🛣️ Roads</span>
+                    <span class="category-tag" style="cursor:pointer;" onclick="document.getElementById('filterCategory').value='garbage'; document.getElementById('filterCategory').dispatchEvent(new Event('change'))">🗑️ Garbage</span>
+                    <span class="category-tag" style="cursor:pointer;" onclick="document.getElementById('filterCategory').value='water'; document.getElementById('filterCategory').dispatchEvent(new Event('change'))">💧 Water</span>
+                    <span class="category-tag" style="cursor:pointer;" onclick="document.getElementById('filterCategory').value='electricity'; document.getElementById('filterCategory').dispatchEvent(new Event('change'))">⚡ Electricity</span>
+                    <span class="category-tag" style="cursor:pointer;" onclick="document.getElementById('filterCategory').value='streetlight'; document.getElementById('filterCategory').dispatchEvent(new Event('change'))">💡 Streetlight</span>
+                    <span class="category-tag" style="cursor:pointer;" onclick="document.getElementById('filterCategory').value='drainage'; document.getElementById('filterCategory').dispatchEvent(new Event('change'))">🌊 Drainage</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Create Issue Modal -->
+    <div id="createIssueModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>Report an Issue</h2>
+            <form id="createIssueForm">
+                <div class="form-group">
+                    <label for="issueTitle">Title</label>
+                    <input type="text" id="issueTitle" required maxlength="200">
+                </div>
+                <div class="form-group">
+                    <label for="issueCategory">Category</label>
+                    <select id="issueCategory" required>
+                        <option value="">Select Category</option>
+                        <option value="roads">Roads</option>
+                        <option value="garbage">Garbage</option>
+                        <option value="electricity">Electricity</option>
+                        <option value="water">Water</option>
+                        <option value="streetlight">Streetlight</option>
+                        <option value="drainage">Drainage</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="issueDescription">Description</label>
+                    <textarea id="issueDescription" rows="4" required maxlength="2000"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="issueDistrict">District</label>
+                    <input type="text" id="issueDistrict" required>
+                </div>
+                <div class="form-group">
+                    <label for="issueState">State</label>
+                    <input type="text" id="issueState" required>
+                </div>
+                <div class="form-group">
+                    <label for="issueAddress">Address</label>
+                    <input type="text" id="issueAddress" required>
+                </div>
+                <div class="form-group">
+                    <label>Location (Click on map or use current location)</label>
+                    <button type="button" class="btn btn-secondary" id="getCurrentLocation">Use My Location</button>
+                    <div id="miniMap" class="mini-map"></div>
+                    <input type="hidden" id="issueLat" required>
+                    <input type="hidden" id="issueLng" required>
+                </div>
+                <div class="form-group">
+                    <label for="issueImages">Upload Images (optional)</label>
+                    <input type="file" id="issueImages" accept="image/*" multiple>
+                    <small>You can upload up to 5 images (max 5MB each)</small>
+                    <div id="imagePreview" style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;"></div>
+                </div>
+                <div id="createIssueError" class="error-message"></div>
+                <button type="submit" class="btn btn-primary btn-block">Submit Issue</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/maplibre-gl@3.6.2/dist/maplibre-gl.js"></script>
+    <script src="https://unpkg.com/supercluster@8.0.1/dist/supercluster.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/notifications.js"></script>
+    <script src="/js/verification.js"></script>
+    <script src="/js/realtime.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/feed.js"></script>
+    <script src="/js/theme.js"></script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script>if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark-mode');</script>
+    <title>JanAwaaz - Voice of the People</title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="stylesheet" href="/css/issues.css">
+    <link rel="stylesheet" href="/css/notifications.css">
+</head>
+<body>
+    <div class="feed-layout">
+        <!-- Left Sidebar Navigation -->
+        <aside class="feed-sidebar-left">
+            <div class="sidebar-logo">
+                <a href="/">🔊</a>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="/home" class="active" title="Home">
+                    <span class="nav-icon">🏠</span>
+                    <span>Home</span>
+                </a>
+                <a href="/india" id="navIndia" title="India Feed">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.9oc-FCMJoyYZtm2HJWnsKAHaE7?w=2000&h=1333&rs=1&pid=ImgDetMain&o=7&rm=3" class="nav-icon india-flag-img" alt="India Flag">
+                    <span>India</span>
+                </a>
+                <a href="/district" id="navFeed" title="District Feed">
+                    <span class="nav-icon">📍</span>
+                    <span>District</span>
+                </a>
+                <a href="/leaderboard" id="navLeaderboard" title="Leaderboard">
+                    <span class="nav-icon">🏆</span>
+                    <span>Leaderboard</span>
+                </a>
+                <a href="/profile" id="navProfile" title="Profile">
+                    <span class="nav-icon">👤</span>
+                    <span>Profile</span>
+                </a>
+                <a href="/verify" id="navVerify" style="display:none; color: #f59e0b;" title="Verify Aadhaar">
+                    <span class="nav-icon">⚠️</span>
+                    <span>Verify</span>
+                </a>
+                <a href="/admin" id="adminLink" style="display:none;" title="Admin">
+                    <span class="nav-icon">⚙️</span>
+                    <span>Admin</span>
+                </a>
+                <a href="/login" id="navLogin" style="display:none;" title="Login">
+                    <span class="nav-icon">🔑</span>
+                    <span>Login</span>
+                </a>
+                <a href="#" id="navLogout" style="display:none;" onclick="logout(); return false;" title="Logout">
+                    <span class="nav-icon">🚪</span>
+                    <span>Logout</span>
+                </a>
+            </nav>
+            <div class="sidebar-post-btn" id="reportBtnWrap" style="display:none;">
+                <a href="/district" class="btn btn-primary">+ Report Issue</a>
+            </div>
+            <div class="sidebar-footer">
+                <button class="theme-toggle" id="themeToggle" title="Toggle dark mode">
+                    <span class="theme-icon">🌙</span>
+                    <span>Dark Mode</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Center Feed -->
+        <main class="feed-center">
+            <div class="feed-header">
+                <h1>🔊 JanAwaaz</h1>
+                <p>Voice of the People</p>
+            </div>
+
+            <!-- Welcome / About Card -->
+            <div style="padding: 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-white);">
+                <h2 style="font-size: 1.375rem; font-weight: 800; margin-bottom: 6px; color: var(--text-primary);">Your Voice, Your City 🗣️</h2>
+                <p style="color: var(--text-secondary); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 16px;">JanAwaaz empowers citizens to report, track and resolve local infrastructure issues: roads, water, electricity, garbage and more.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <div style="background: var(--bg-light); border-radius: 12px; padding: 14px;">
+                        <div style="font-size: 1.25rem; margin-bottom: 4px;">📝</div>
+                        <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-primary);">Report Issues</div>
+                        <div style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 2px;">Post problems in your area with photos &amp; location</div>
+                    </div>
+                    <div style="background: var(--bg-light); border-radius: 12px; padding: 14px;">
+                        <div style="font-size: 1.25rem; margin-bottom: 4px;">👍</div>
+                        <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-primary);">Upvote &amp; Support</div>
+                        <div style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 2px;">Back issues that matter, higher votes get more attention</div>
+                    </div>
+                    <div style="background: var(--bg-light); border-radius: 12px; padding: 14px;">
+                        <div style="font-size: 1.25rem; margin-bottom: 4px;">🏛️</div>
+                        <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-primary);">Authority Response</div>
+                        <div style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 2px;">Local authorities accept and resolve issues on‑platform</div>
+                    </div>
+                    <div style="background: var(--bg-light); border-radius: 12px; padding: 14px;">
+                        <div style="font-size: 1.25rem; margin-bottom: 4px;">📊</div>
+                        <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-primary);">Track Progress</div>
+                        <div style="font-size: 0.8125rem; color: var(--text-secondary); margin-top: 2px;">Follow every issue from pending to resolved</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- How it Works -->
+            <div style="padding: 24px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-white);">
+                <h2 style="font-size: 1.125rem; font-weight: 800; margin-bottom: 18px; color: var(--text-primary);">How it Works</h2>
+                <div style="display: flex; flex-direction: column; gap: 0;">
+                    <div style="display: flex; gap: 16px; align-items: flex-start; padding-bottom: 20px; position: relative;">
+                        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem;">1</div>
+                            <div style="width: 2px; flex: 1; background: var(--border-color); margin-top: 6px; min-height: 28px;"></div>
+                        </div>
+                        <div style="padding-top: 6px;">
+                            <div style="font-weight: 700; font-size: 0.9375rem; color: var(--text-primary); margin-bottom: 3px;">Create an Account</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5;">Sign up and verify your identity with Aadhaar to build trust in your reports and unlock full participation.</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px; align-items: flex-start; padding-bottom: 20px; position: relative;">
+                        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem;">2</div>
+                            <div style="width: 2px; flex: 1; background: var(--border-color); margin-top: 6px; min-height: 28px;"></div>
+                        </div>
+                        <div style="padding-top: 6px;">
+                            <div style="font-weight: 700; font-size: 0.9375rem; color: var(--text-primary); margin-bottom: 3px;">Report a Problem</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5;">Spot a broken road, waterlogging, power outage or any civic issue? Post it with a photo, description and your location in seconds.</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px; align-items: flex-start; padding-bottom: 20px; position: relative;">
+                        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem;">3</div>
+                            <div style="width: 2px; flex: 1; background: var(--border-color); margin-top: 6px; min-height: 28px;"></div>
+                        </div>
+                        <div style="padding-top: 6px;">
+                            <div style="font-weight: 700; font-size: 0.9375rem; color: var(--text-primary); margin-bottom: 3px;">Community Upvotes</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5;">Neighbours upvote issues they care about. High-upvote issues surface to the top and get prioritised by local authorities.</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px; align-items: flex-start; padding-bottom: 20px; position: relative;">
+                        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--primary-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem;">4</div>
+                            <div style="width: 2px; flex: 1; background: var(--border-color); margin-top: 6px; min-height: 28px;"></div>
+                        </div>
+                        <div style="padding-top: 6px;">
+                            <div style="font-weight: 700; font-size: 0.9375rem; color: var(--text-primary); margin-bottom: 3px;">Authority Action</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5;">Verified local government officials and municipal bodies review, accept and post updates directly on the platform.</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 16px; align-items: flex-start;">
+                        <div style="display: flex; flex-direction: column; align-items: center; flex-shrink: 0;">
+                            <div style="width: 36px; height: 36px; border-radius: 50%; background: var(--success-color); color: white; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.875rem;">5</div>
+                        </div>
+                        <div style="padding-top: 6px;">
+                            <div style="font-weight: 700; font-size: 0.9375rem; color: var(--text-primary); margin-bottom: 3px;">Issue Resolved</div>
+                            <div style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.5;">Once fixed, the issue is marked resolved. Citizens can confirm and rate the resolution. Earn badges for your contributions.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Why JanAwaaz -->
+            <div style="padding: 24px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-white);">
+                <h2 style="font-size: 1.125rem; font-weight: 800; margin-bottom: 6px; color: var(--text-primary);">Why JanAwaaz?</h2>
+                <p style="font-size: 0.9375rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 20px;">India's civic problems are visible to everyone but acted on by few. JanAwaaz bridges the gap between citizens and local government by creating a transparent, accountable, and data-driven platform for civic action.</p>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                    <div style="display: flex; align-items: flex-start; gap: 14px; background: var(--bg-light); border-radius: 12px; padding: 14px;">
+                        <span style="font-size: 1.375rem; flex-shrink: 0;">🔍</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-primary); margin-bottom: 2px;">Full Transparency</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.5;">Every issue, update and resolution is publicly visible. No more issues disappearing into a complaint box with no follow-up.</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 14px; background: var(--bg-light); border-radius: 12px; padding: 14px;">
+                        <span style="font-size: 1.375rem; flex-shrink: 0;">🛡️</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-primary); margin-bottom: 2px;">Aadhaar-Verified Trust</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.5;">Optional Aadhaar verification prevents spam and fake reports, ensuring authorities receive credible, actionable complaints.</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 14px; background: var(--bg-light); border-radius: 12px; padding: 14px;">
+                        <span style="font-size: 1.375rem; flex-shrink: 0;">📍</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-primary); margin-bottom: 2px;">Hyperlocal &amp; Nationwide</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.5;">Browse issues by your district, or zoom out to see patterns across all of India on the national map view.</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: flex-start; gap: 14px; background: var(--bg-light); border-radius: 12px; padding: 14px;">
+                        <span style="font-size: 1.375rem; flex-shrink: 0;">🏅</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.875rem; color: var(--text-primary); margin-bottom: 2px;">Gamified Civic Engagement</div>
+                            <div style="font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.5;">Earn points and badges for reporting, verifying and following up on issues. Top contributors are recognised on the leaderboard.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Categories section -->
+            <div style="padding: 24px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-white);">
+                <h2 style="font-size: 1.125rem; font-weight: 800; margin-bottom: 6px; color: var(--text-primary);">What Can You Report?</h2>
+                <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 16px;">JanAwaaz covers a wide range of civic and infrastructure categories.</p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                    <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-light); border-radius: 10px; padding: 12px;">
+                        <span style="font-size: 1.25rem;">🛣️</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-primary);">Roads &amp; Potholes</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Damaged roads, potholes, unsafe crossings</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-light); border-radius: 10px; padding: 12px;">
+                        <span style="font-size: 1.25rem;">💧</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-primary);">Water Supply</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">No water, leaks, contamination</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-light); border-radius: 10px; padding: 12px;">
+                        <span style="font-size: 1.25rem;">💡</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-primary);">Electricity</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Power cuts, broken lines, meter issues</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-light); border-radius: 10px; padding: 12px;">
+                        <span style="font-size: 1.25rem;">🗑️</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-primary);">Garbage &amp; Waste</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Uncollected waste, illegal dumping</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-light); border-radius: 10px; padding: 12px;">
+                        <span style="font-size: 1.25rem;">🔦</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-primary);">Streetlights</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Non-functioning lights, unsafe areas</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-light); border-radius: 10px; padding: 12px;">
+                        <span style="font-size: 1.25rem;">🌊</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-primary);">Drainage</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Blocked drains, waterlogging, sewage</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-light); border-radius: 10px; padding: 12px;">
+                        <span style="font-size: 1.25rem;">🌳</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-primary);">Parks &amp; Public Spaces</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Damaged parks, encroachments</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; background: var(--bg-light); border-radius: 10px; padding: 12px;">
+                        <span style="font-size: 1.25rem;">📌</span>
+                        <div>
+                            <div style="font-weight: 700; font-size: 0.8125rem; color: var(--text-primary);">Other Issues</div>
+                            <div style="font-size: 0.75rem; color: var(--text-secondary);">Any other civic problem in your area</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- For Authorities section -->
+            <div style="padding: 24px 20px; border-bottom: 1px solid var(--border-color); background: var(--bg-white);">
+                <h2 style="font-size: 1.125rem; font-weight: 800; margin-bottom: 6px; color: var(--text-primary);">For Government Authorities</h2>
+                <p style="font-size: 0.875rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 16px;">Local government officials, municipal corporations and public works departments can apply for an authority account to manage issues in their jurisdiction.</p>
+                <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px;">
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--text-secondary);">
+                        <span style="color: var(--success-color); font-weight: 800; font-size: 1rem;">✓</span>
+                        <span>View and filter all issues in your district by category, severity or date</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--text-secondary);">
+                        <span style="color: var(--success-color); font-weight: 800; font-size: 1rem;">✓</span>
+                        <span>Accept issues, post progress updates and mark them resolved</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--text-secondary);">
+                        <span style="color: var(--success-color); font-weight: 800; font-size: 1rem;">✓</span>
+                        <span>Receive automatic deadline reminders to keep resolutions on track</span>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--text-secondary);">
+                        <span style="color: var(--success-color); font-weight: 800; font-size: 1rem;">✓</span>
+                        <span>Build public trust through visible, rated performance records</span>
+                    </div>
+                </div>
+                <a href="/apply-authority" style="display: inline-block; background: var(--bg-light); color: var(--primary-color); border: 1.5px solid var(--primary-color); padding: 10px 20px; border-radius: 9999px; font-weight: 700; font-size: 0.875rem; text-decoration: none;">Apply as an Authority</a>
+            </div>
+
+            <!-- Hero Banner for logged-out users -->
+            <div id="heroBanner" style="display:none;">
+                <div style="background: linear-gradient(135deg, var(--primary-color) 0%, #7c3aed 100%); padding: 32px 24px; margin-bottom: 0; color: white;">
+                    <h2 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 8px;">Your Voice, Your City 🗣️</h2>
+                    <p style="opacity: 0.9; margin-bottom: 20px; font-size: 0.9375rem;">Report, track and resolve local infrastructure issues together.</p>
+                    <div style="display: flex; gap: 12px;">
+                        <a href="/login" style="background: white; color: var(--primary-color); padding: 10px 22px; border-radius: 9999px; font-weight: 700; text-decoration: none; font-size: 0.9375rem;">Get Started</a>
+                        <a href="/district" style="background: transparent; color: white; padding: 10px 22px; border-radius: 9999px; font-weight: 700; text-decoration: none; font-size: 0.9375rem; border: 2px solid white;">Browse Issues</a>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="feed-sidebar-right">
+            <!-- Login CTA for logged-out users -->
+            <div id="loginCTA" class="sidebar-widget" style="display:none;">
+                <h3>Join JanAwaaz</h3>
+                <p style="font-size: 0.875rem; color: var(--text-secondary); margin-bottom: 16px;">Report issues, upvote, and help build better communities.</p>
+                <a href="/login" class="btn btn-primary" style="width: 100%; text-align: center; display: block; margin-bottom: 8px;">Sign In</a>
+                <a href="/login#register" class="btn btn-secondary" style="width: 100%; text-align: center; display: block;">Create Account</a>
+            </div>
+
+            <!-- National Stats -->
+            <div class="sidebar-widget">
+                <h3>🇮🇳 India at a Glance</h3>
+                <div class="sidebar-widget-item">
+                    <div class="label">Total Issues</div>
+                    <div class="value" id="statTotal">0</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Resolved</div>
+                    <div class="value" id="statResolved">0</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">In Progress</div>
+                    <div class="value" id="statInProgress">0</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Pending</div>
+                    <div class="value" id="statPending">0</div>
+                </div>
+                <div class="sidebar-widget-item">
+                    <div class="label">Resolution Rate</div>
+                    <div class="value" id="statCitizens">0%</div>
+                </div>
+            </div>
+
+            <!-- Categories -->
+            <div class="sidebar-widget">
+                <h3>📋 Browse by Category</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0;">
+                    <a href="/district?category=roads" class="category-tag-link">🛣️ Roads</a>
+                    <a href="/district?category=garbage" class="category-tag-link">🗑️ Garbage</a>
+                    <a href="/district?category=electricity" class="category-tag-link">💡 Electricity</a>
+                    <a href="/district?category=water" class="category-tag-link">💧 Water</a>
+                    <a href="/district?category=streetlight" class="category-tag-link">🔦 Streetlights</a>
+                    <a href="/district?category=drainage" class="category-tag-link">🌊 Drainage</a>
+                </div>
+            </div>
+
+            <!-- Leaderboard Teaser -->
+            <div class="sidebar-widget">
+                <h3>🏆 Top Contributors</h3>
+                <div id="topContributors">
+                    <div style="color: var(--text-secondary); font-size: 0.875rem; padding: 8px 0;">Loading...</div>
+                </div>
+                <a href="/leaderboard" style="display: block; margin-top: 12px; color: var(--primary-color); font-size: 0.875rem; text-decoration: none;">View full leaderboard →</a>
+            </div>
+        </aside>
+    </div>
+
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script src="/js/config.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/theme.js"></script>
+    <script src="/js/notifications.js"></script>
+    <script src="/js/realtime.js"></script>
+    <script>
+        // API_URL is defined globally in config.js
+        let currentUser = null;
+
+        async function initHome() {
+            // Canonicalize URL to /home
+            if (window.location.pathname === '/' || window.location.pathname === '') {
+                window.history.replaceState(null, '', '/home');
+            }
+
+            currentUser = await checkAuth();
+            await updateNavigation();
+
+            if (currentUser) {
+                document.getElementById('reportBtnWrap').style.display = 'block';
+            } else {
+                document.getElementById('heroBanner').style.display = 'block';
+                document.getElementById('loginCTA').style.display = 'block';
+            }
+
+            loadStats();
+            loadTopContributors();
+        }
+
+        async function loadStats() {
+            try {
+                const res = await fetch(`${API_URL}/stats/overview`);
+                if (!res.ok) return;
+                const data = await res.json();
+                const s = data.overview;
+                if (s.totalIssues !== undefined) document.getElementById('statTotal').textContent = s.totalIssues.toLocaleString();
+                if (s.resolvedIssues !== undefined) document.getElementById('statResolved').textContent = s.resolvedIssues.toLocaleString();
+                if (s.inProgressIssues !== undefined) document.getElementById('statInProgress').textContent = s.inProgressIssues.toLocaleString();
+                if (s.pendingIssues !== undefined) document.getElementById('statPending').textContent = s.pendingIssues.toLocaleString();
+                if (s.resolutionRate !== undefined) document.getElementById('statCitizens').textContent = s.resolutionRate + '%';
+            } catch (e) { /* silent */ }
+        }
+
+        async function loadTopContributors() {
+            try {
+                const res = await fetch(`${API_URL}/leaderboard?limit=5`);
+                if (!res.ok) return;
+                const data = await res.json();
+                const users = data.leaderboard || [];
+                const container = document.getElementById('topContributors');
+                if (!users.length) { container.innerHTML = '<div style="color:var(--text-secondary); font-size:0.875rem; padding:8px 0;">No data yet.</div>'; return; }
+                container.innerHTML = users.slice(0, 5).map((u, i) => {
+                    const name = u.name || u.userId?.displayName || 'Authority';
+                    const username = u.username || u.userId?.username || '';
+                    return `
+                    <a href="${username ? `/profile/${username}` : '/leaderboard'}" style="display:flex; align-items:center; gap:10px; padding:8px 0; text-decoration:none; color:inherit; border-bottom: 1px solid var(--border-color);">
+                        <span style="font-weight:700; color:var(--text-secondary); width:18px; font-size:0.8125rem;">${i + 1}</span>
+                        <div style="width:32px; height:32px; border-radius:50%; background:linear-gradient(135deg, var(--primary-color), #7c3aed); color:white; display:flex; align-items:center; justify-content:center; font-weight:700; font-size:0.875rem; flex-shrink:0;">${name.charAt(0).toUpperCase()}</div>
+                        <div style="flex:1; min-width:0;">
+                            <div style="font-weight:600; font-size:0.875rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${name}</div>
+                            <div style="color:var(--text-secondary); font-size:0.75rem;">${u.department || u.designation || ''} · ${u.resolvedCount || 0} resolved</div>
+                        </div>
+                    </a>`;
+                }).join('');
+            } catch (e) { /* silent */ }
+        }
+
+        document.addEventListener('DOMContentLoaded', initHome);
+    </script>
+    <style>
+        .category-tag-link {
+            display: inline-block;
+            padding: 5px 12px;
+            background: rgba(29, 155, 240, 0.08);
+            color: var(--primary-color);
+            border-radius: 9999px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+        .category-tag-link:hover {
+            background: rgba(29, 155, 240, 0.18);
+        }
+    </style>
+</body>
+</html>
+
