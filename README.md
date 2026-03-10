@@ -38,4 +38,6 @@ A civic engagement platform where citizens can report local infrastructure probl
 - MapLibre + OpenStreetMap (maps)
 - Cloudinary (media uploads - free tier)
 
+### Working Demo 
+- https://janawaaz.onrender.com/home 
 
